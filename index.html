@@ -1,288 +1,244 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>THE LAST SIGNAL</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Space+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;600;800&display=swap');
 *{box-sizing:border-box}
-body{margin:0;background:#050708;color:#e7e8e5;font-family:'Space Mono',monospace}
-button{font-family:inherit;color:#e5e5e1;cursor:pointer;background:#151a1d;border:1px solid #59636a;padding:13px 18px;letter-spacing:.13em;transition:.2s}
-button:hover{background:#2b3439;border-color:#a7b5bc}
-#root{min-height:100svh;background:radial-gradient(ellipse at 50% 30%,#1b252c,#050708 72%);overflow:hidden;position:relative}
-.grain{position:absolute;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
-.screen{position:absolute;inset:0;display:grid;place-items:center;padding:22px}
-.hide{display:none!important}
-#intro{text-align:center;z-index:3}
-.small{font-size:10px;letter-spacing:.4em;color:#a5afb4}
-.logo{font-family:'Cormorant Garamond',serif;font-size:clamp(62px,13vw,120px);font-weight:500;line-height:.78;letter-spacing:.04em;margin:24px 0 25px;text-shadow:0 0 40px #7d9ca833}
-.logo em{font-style:normal;color:#8b333e}
-.tag{font-size:11px;letter-spacing:.22em;color:#aab0b4}
-.btns{display:flex;flex-direction:column;gap:12px;width:min(310px,90vw);margin:40px auto}
-.primary{background:#762d37;border-color:#a24a56}
-.bottom{position:absolute;bottom:18px;left:0;right:0;color:#657078;font-size:10px;letter-spacing:.2em;text-align:center}
-#play{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:13px 18px 18px}
-.top{display:flex;justify-content:space-between;gap:10px;align-items:center;z-index:4}
-.stat{font-size:10px;letter-spacing:.12em;color:#c4c9cb;background:#0b1014d9;border:1px solid #465159;padding:9px 13px}
-.stat b{color:#d0b278}
-.stage{position:relative;flex:1;min-height:270px;max-height:760px;overflow:hidden;border:1px solid #303b42;background:#090d11;isolation:isolate;box-shadow:0 20px 100px #000}
-.stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 28%,#2b3b45 0,#17232b 28%,#080b0e 80%);z-index:-5}
-.backwall{position:absolute;inset:0;background:linear-gradient(90deg,#070a0d 0 9%,#182126 9% 16%,#11181d 16% 84%,#182126 84% 91%,#070a0d 91%);clip-path:polygon(0 0,100% 0,100% 73%,0 73%);z-index:-3}
-.perspective{position:absolute;inset:0;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);background:linear-gradient(90deg,#0b0f12,#1d292f 50%,#0b0f12);z-index:-2}
-.floor{position:absolute;bottom:0;left:0;width:100%;height:38%;background:repeating-linear-gradient(0deg,#090c0e 0px 3px,#14191b 3px 31px);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);z-index:-2}
-.floor:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080a0c,transparent 50%,#080a0c)}
-.window{position:absolute;top:9%;height:29%;width:14%;background:linear-gradient(#111e29,#253d4c);border:6px solid #26333b;box-shadow:0 0 28px #8195a322,inset 0 0 30px #0008}
-.window:after{content:"";position:absolute;left:50%;height:100%;width:4px;background:#26333b}
-.window:before{content:"";position:absolute;top:50%;width:100%;height:4px;background:#26333b}
-.winl{left:6%}
-.winr{right:6%}
-.portrait{position:absolute;top:16%;left:28%;width:12%;height:18%;border:5px solid #393d3d;background:linear-gradient(#192329,#080b0d);box-shadow:0 0 22px #000}
-.portrait:after{content:"";position:absolute;left:25%;right:25%;top:18%;bottom:10%;background:linear-gradient(#394650,#12171a);clip-path:polygon(50% 0,100% 100%,0 100%)}
-.door{position:absolute;left:50%;top:16%;height:53%;width:21%;transform:translateX(-50%);background:linear-gradient(90deg,#080b0c,#252726 48%,#080b0c);border:8px solid #262d31;box-shadow:0 0 45px #000;transition:.4s}
-.door:before{content:"";position:absolute;inset:13px;border:1px solid #484b48;box-shadow:inset 0 0 25px #000}
-.door:after{content:"";position:absolute;right:12%;top:52%;width:8px;height:8px;border-radius:50%;background:#a68c5c;box-shadow:0 0 12px #a68c5c}
-.desk{position:absolute;bottom:17%;left:5%;width:21%;height:18%;background:linear-gradient(90deg,#17120f,#403027,#17120f);border:3px solid #382c25;box-shadow:0 18px 25px #000}
-.desk:after{content:"";position:absolute;inset:12%;border:2px solid #514037}
-.shadow{position:absolute;left:50%;top:42%;height:37%;width:13%;transform:translate(-50%,-50%);opacity:0;transition:opacity .25s;background:radial-gradient(ellipse at 50% 17%,#b7c0c0 0 15%,transparent 17%),linear-gradient(90deg,transparent,#abb7b740,transparent);filter:blur(2px);animation:sway 3s infinite ease-in-out}
-@keyframes sway{50%{transform:translate(-50%,-54%)}}
-.vignette{position:absolute;inset:0;background:radial-gradient(ellipse 250px 240px at var(--flashx,50%) var(--flashy,60%),transparent 0%,#0008 75%,#000e 100%);pointer-events:none;transition:.25s}
-.stage.light .vignette{opacity:.55}
-.stage.off .vignette{opacity:1}
-#toast{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:min(92%,530px);padding:12px 15px;text-align:center;line-height:1.65;font-size:11px;color:#d8d5cd;background:#10161be8;border:1px solid #48545a;z-index:5}
-.bottomrow{display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:4}
-.inventory{display:flex;gap:6px;flex-wrap:wrap}
-.item{border:1px solid #3d464b;background:#0d1215;padding:8px 10px;font-size:9px;color:#828b90}
-.item.on{border-color:#a58d5e;color:#d0b278}
-.hint{font-size:9px;color:#747e83}
-.mobile{display:none;align-items:center;gap:7px}
-.dpad{display:grid;grid-template-columns:38px 38px 38px;grid-template-rows:38px 38px;gap:3px}
-.dpad button{padding:0;font-size:15px;touch-action:none}
-.dpad button:nth-child(1){grid-column:2}
-.dpad button:nth-child(2){grid-column:1;grid-row:2}
-.dpad button:nth-child(3){grid-column:2;grid-row:2}
-.dpad button:nth-child(4){grid-column:3;grid-row:2}
-.action{height:39px;padding:0 10px;font-size:10px}
-.modal{position:absolute;inset:0;background:#030506ed;display:grid;place-items:center;padding:22px;z-index:9}
-.box{width:min(440px,100%);border:1px solid #48535a;background:#11171b;padding:24px;text-align:center}
-.box h2{font-family:'Cormorant Garamond';letter-spacing:.12em;font-size:28px}
-.box p{color:#b9c0c3;font-size:12px;line-height:1.9}
-@media(max-width:650px){
-#play{padding:9px}
-.top .stat{font-size:9px;padding:7px}
-.stage{min-height:310px}
-.bottomrow{align-items:end}
-.hint{display:none}
-.mobile{display:flex}
-.item{font-size:8px;padding:7px 8px}
-.inventory{max-width:50%}
-.door{width:27%}
-.logo{font-size:67px}
+body{margin:0;overflow:hidden;background:#08090b;color:#eee;font-family:Inter,Arial}
+canvas{display:block}
+#game{position:fixed;inset:0}
+#shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 30%,rgba(0,0,0,.72));}
+button{background:#151518;color:#eee;border:1px solid #5c4546;padding:13px;cursor:pointer;font:600 12px Inter;letter-spacing:.12em}
+button:hover{background:#531e24;border-color:#a33}
+#menu,#modal{position:fixed;inset:0;z-index:5}
+#menu{display:flex;align-items:center;background:linear-gradient(90deg,#08090bed 0%,#08090b9c 48%,transparent)}
+.menu{padding:5vw;width:min(600px,95vw)}
+.kicker{color:#bc3944;font-size:10px;letter-spacing:.4em}
+h1{font:700 clamp(50px,8vw,100px)/.85 'Cormorant Garamond',serif;margin:22px 0}
+.desc{font-size:13px;color:#aaa;line-height:1.8;max-width:440px}
+.buttons{display:grid;gap:9px;margin-top:32px;max-width:300px}
+.primary{background:#8c202b;border-color:#ad3943}
+#hud{position:fixed;inset:0;pointer-events:none}
+.top{position:absolute;top:16px;left:20px;right:20px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em}
+.stat{background:#08090bbd;border:1px solid #ffffff20;padding:9px}
+#hint{position:absolute;bottom:20%;left:50%;transform:translateX(-50%);background:#08090be8;padding:12px 18px;font-size:12px;display:none;text-align:center;border:1px solid #ffffff30}
+#cross{position:absolute;left:50%;top:50%;width:10px;height:10px;transform:translate(-50%,-50%);opacity:.7}
+#cross:before,#cross:after{content:"";position:absolute;background:#eee}
+#cross:before{width:1px;height:10px;left:4px}
+#cross:after{height:1px;width:10px;top:4px}
+#modal{display:none;background:#050608dd;align-items:center;justify-content:center;padding:15px}
+.box{width:min(600px,96vw);max-height:85vh;overflow:auto;background:#111216;border:1px solid #544548;padding:25px}
+.box h2{font:700 35px 'Cormorant Garamond';margin:0 0 12px}
+.box p{font-size:13px;line-height:1.8;color:#bbb}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1}
+.phone{max-width:370px;margin:auto;background:#151923;border:5px solid #333;border-radius:26px;padding:20px}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.app{padding:15px 5px;background:#252a35;border:1px solid #454b56;text-align:center;cursor:pointer;font-size:11px}
+.app b{font-size:23px;display:block;margin-bottom:7px}
+#mobile{display:none;position:fixed;bottom:15px;left:12px;right:12px;z-index:4;justify-content:space-between;align-items:end;pointer-events:none}
+.pad,.actions{pointer-events:auto}
+.pad{display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:48px 48px 48px;gap:3px}
+.pad button{padding:0;touch-action:none;background:#17171bb9}
+.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}
+.actions{display:flex;flex-direction:column;gap:7px}
+.actions button{width:60px;height:60px;border-radius:50%;padding:0;background:#17171bb9}
+#look{display:none;position:fixed;right:0;top:0;width:55vw;height:75vh;z-index:3;touch-action:none}
+#toast{position:fixed;top:20%;left:50%;transform:translateX(-50%);background:#17171b;padding:14px 18px;border:1px solid #8b343b;display:none;z-index:8;font-size:12px;max-width:90%;text-align:center}
+@media(max-width:700px){
+ .menu{padding:25px}.top{left:10px;right:10px;top:10px;font-size:9px}
+ #mobile{display:flex}.buttons{max-width:none}
+ #hint{bottom:25%}.stat{padding:7px}
 }
 </style>
 </head>
 <body>
-<main id="root">
-<div class="grain"></div>
+<div id="game"></div><div id="shade"></div>
 
-<section class="screen" id="intro">
-<div>
-<div class="small">A CINEMATIC HORROR EXPERIENCE</div>
-<h1 class="logo">THE LAST<br><em>SIGNAL</em></h1>
-<div class="tag">THE HOUSE IS LISTENING.</div>
-<div class="btns">
-<button class="primary" id="start">ENTRAR NA CASA</button>
-<button id="guide">CONTROLES</button>
+<div id="menu">
+<div class="menu">
+<div class="kicker">ARQUIVO DE INVESTIGAÇÃO · 001</div>
+<h1>THE LAST<br><span style="color:#a62b36">SIGNAL</span></h1>
+<div class="desc">Uma ligação foi feita às 02:17. Ninguém respondeu. Três dias depois, a casa continuava acesa.</div>
+<div class="buttons">
+<button class="primary" onclick="startGame()">▶ &nbsp; JOGAR</button>
+<button onclick="showControls()">CONTROLES</button>
+<button onclick="showStory()">ARQUIVO DO CASO</button>
+</div>
+<div style="font-size:10px;color:#777;margin-top:30px;letter-spacing:.1em">CAPÍTULO 01 · SANTA ÁUREA</div>
 </div>
 </div>
-<div class="bottom">DEMO BUILD · CHAPTER 01</div>
-</section>
 
-<section class="screen hide" id="play">
+<div id="hud">
 <div class="top">
-<div class="stat">LOCAL · <b>CASA VELLUM</b></div>
-<div class="stat">BATERIA <b id="bat">86%</b> &nbsp;|&nbsp; <span id="clock">00:00</span></div>
-<button id="pause" style="padding:7px 11px">Ⅱ</button>
-</div>
-
-<div class="stage light" id="stage">
-<div class="backwall"></div>
-<div class="perspective"></div>
-<div class="window winl"></div>
-<div class="window winr"></div>
-<div class="portrait"></div>
-<div class="door" id="door"></div>
-<div class="desk"></div>
-<div class="floor"></div>
-<div class="shadow" id="shadow"></div>
-<div class="vignette"></div>
-<div id="toast">Você desperta em uma casa abandonada.<br>O celular vibra: <i>“Não deixe a luz apagar.”</i></div>
-</div>
-
-<div class="bottomrow">
-<div class="inventory">
-<div class="item on">▣ LANTERNA</div>
-<div class="item" id="keyitem">◈ CHAVE · —</div>
-<div class="item" id="noteitem">▤ PISTA · —</div>
-</div>
-<div class="hint">WASD / SETAS · E · F</div>
-<div class="mobile">
-<div class="dpad">
-<button data-dir="up">↑</button>
-<button data-dir="left">←</button>
-<button data-dir="down">↓</button>
-<button data-dir="right">→</button>
-</div>
-<button class="action" id="action">AÇÃO</button>
+<div>THE LAST SIGNAL <small style="display:block;margin-top:4px;color:#999">SANTA ÁUREA</small></div>
+<div class="row" style="pointer-events:none">
+<div class="stat">◈ <span id="coins">120</span></div>
+<div class="stat">PISTAS <span id="count">0/5</span></div>
 </div>
 </div>
-</section>
-
-<div class="modal hide" id="modal">
-<div class="box" id="box"></div>
+<div id="cross"></div><div id="hint"></div>
 </div>
-</main>
 
-<script>
-const intro=document.querySelector('#intro'),
-play=document.querySelector('#play'),
-stage=document.querySelector('#stage'),
-toast=document.querySelector('#toast'),
-modal=document.querySelector('#modal'),
-box=document.querySelector('#box'),
-shadow=document.querySelector('#shadow');
+<div id="modal"><div class="box" id="content"></div></div>
+<div id="toast"></div>
 
-let px=50,py=65,hasKey=false,hasNote=false,
-light=true,secs=0,battery=86,active=false,done=false,seen=false;
+<div id="mobile">
+<div class="pad">
+<button class="up" data-key="w">▲</button>
+<button class="left" data-key="a">◀</button>
+<button class="down" data-key="s">▼</button>
+<button class="right" data-key="d">▶</button>
+</div>
+<div class="actions">
+<button onclick="interact()">AÇÃO</button>
+<button onclick="toggleLight()">LUZ</button>
+<button onclick="openPhone()">CEL</button>
+<button onclick="openJournal()">NOTAS</button>
+</div>
+</div>
+<div id="look"></div>
 
-function say(t){toast.innerHTML=t}
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-function popup(h,p,b,cb){
-box.innerHTML=`<h2>${h}</h2><p>${p}</p><button class="primary" id="popbtn">${b}</button>`;
-modal.classList.remove('hide');
-document.querySelector('#popbtn').onclick=cb
-}
+/* ---------- CENA ---------- */
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x090a0c);
+scene.fog=new THREE.Fog(0x090a0c,9,26);
 
-document.querySelector('#start').onclick=()=>{
-intro.classList.add('hide');
-play.classList.remove('hide');
-active=true;
-say('Você desperta em uma casa abandonada.<br>O celular vibra: <i>“Não deixe a luz apagar.”</i>')
+const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,100);
+camera.rotation.order='YXZ';
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+document.getElementById('game').appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0x697080,0x1b1010,1.1));
+
+const lamp=new THREE.PointLight(0x9b5150,2.2,14);
+lamp.position.set(-2,2.7,-3);
+scene.add(lamp);
+
+const light=new THREE.SpotLight(0xffe8c4,80,18,Math.PI/7,.55,1.4);
+light.target.position.set(0,0,-5);
+scene.add(light,light.target);
+
+const M={
+ wall:new THREE.MeshStandardMaterial({color:0x373435,roughness:.95}),
+ floor:new THREE.MeshStandardMaterial({color:0x392c27,roughness:.95}),
+ wood:new THREE.MeshStandardMaterial({color:0x40291c,roughness:.85}),
+ dark:new THREE.MeshStandardMaterial({color:0x16181a,roughness:.9}),
+ paper:new THREE.MeshStandardMaterial({color:0xb9a98c}),
+ red:new THREE.MeshStandardMaterial({color:0x741e29}),
+ cloth:new THREE.MeshStandardMaterial({color:0x443838}),
+ metal:new THREE.MeshStandardMaterial({color:0x77766f,metalness:.5}),
+ glass:new THREE.MeshStandardMaterial({color:0x192b32})
 };
 
-document.querySelector('#guide').onclick=()=>{
-popup('CONTROLES','WASD ou setas para movimentar. E ou AÇÃO para investigar. F para alternar a lanterna. Explore o corredor, procure uma chave e uma pista, e encontre a saída.','VOLTAR',()=>modal.classList.add('hide'))
-};
-
-function move(dir){
-if(!active||done||!modal.classList.contains('hide'))return;
-let s=3.6;
-if(dir==='up')py-=s;
-if(dir==='down')py+=s;
-if(dir==='left')px-=s;
-if(dir==='right')px+=s;
-px=Math.max(6,Math.min(94,px));
-py=Math.max(10,Math.min(90,py));
-stage.style.setProperty('--flashx',px+'%');
-stage.style.setProperty('--flashy',py+'%');
-stage.style.background=`radial-gradient(ellipse at ${px}% ${py}%,#25333c,#0a0e12 72%)`;
-if(px<22&&py>54&&!hasKey)say('A gaveta da cômoda parece estar presa. Investigue.');
-if(px>72&&py>48&&!hasNote)say('Há algo no chão perto da parede.');
-if(px>70&&py<35&&!seen){
-seen=true;
-shadow.style.opacity=1;
-say('Uma figura parada no fim do corredor. Você pisca… e ela desaparece.');
-setTimeout(()=>shadow.style.opacity=0,1800)
+function cube(w,h,d,mat,x,y,z){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;
+ scene.add(m);return m;
 }
-if(px>43&&px<57&&py<45&&!hasKey)say('A porta está trancada. Procure uma chave.')
+function wall(w,h,d,x,y,z){
+ return cube(w,h,d,M.wall,x,y,z);
 }
 
-function interact(){
-if(!active||done||!modal.classList.contains('hide'))return;
-if(px<24&&py>53&&!hasKey){
-hasKey=true;
-document.querySelector('#keyitem').textContent='◈ CHAVE · ✓';
-document.querySelector('#keyitem').classList.add('on');
-say('Dentro da gaveta: uma chave velha. O metal está gelado.');
-return
-}
-if(px>72&&py>48&&!hasNote){
-hasNote=true;
-document.querySelector('#noteitem').textContent='▤ PISTA · ✓';
-document.querySelector('#noteitem').classList.add('on');
-say('Bilhete: <i>“A saída não está onde você pensa.”</i>');
-return
-}
-if(px>43&&px<57&&py<45){
-if(hasKey){
-done=true;
-popup('CAPÍTULO 01','A chave gira lentamente. A porta se abre. Do outro lado, o celular perde o sinal.<br><br><i>CONTINUA…</i>','JOGAR NOVAMENTE',restart)
-}else say('Trancada. A fechadura parece antiga.')
-}else say('Nada além de silêncio e poeira.')
-}
+/* Casa */
+cube(16,.18,18,M.floor,0,-.1,-1);
 
-function restart(){
-modal.classList.add('hide');
-px=50;py=65;hasKey=false;hasNote=false;
-done=false;seen=false;active=true;battery=86;secs=0;light=true;
-stage.classList.add('light');stage.classList.remove('off');
-document.querySelector('#keyitem').textContent='◈ CHAVE · —';
-document.querySelector('#noteitem').textContent='▤ PISTA · —';
-document.querySelector('#keyitem').classList.remove('on');
-document.querySelector('#noteitem').classList.remove('on');
-document.querySelector('#bat').textContent='86%';
-say('Você desperta em uma casa abandonada.<br>O celular vibra: <i>“Não deixe a luz apagar.”</i>')
+/* Paredes externas */
+wall(16,3.3,.22,0,1.5,-10);
+wall(16,3.3,.22,0,1.5,8);
+wall(.22,3.3,18,-8,1.5,-1);
+wall(.22,3.3,18,8,1.5,-1);
+
+/* Divisões */
+wall(5,3,.18,-5.5,1.5,-3);
+wall(5,3,.18,-5.5,1.5,2);
+wall(.18,5,3,-3,1.5,-5.5);
+wall(.18,5,3,-3,1.5,-.5);
+
+wall(5,3,.18,5.5,1.5,-3);
+wall(5,3,.18,5.5,1.5,2);
+wall(.18,5,3,3,1.5,-5.5);
+wall(.18,5,3,3,1.5,-.5);
+
+wall(4.5,3,.18,-5.75,1.5,4.5);
+wall(.18,5,3,-3.5,1.5,6);
+wall(4,3,.18,5.5,1.5,4.5);
+wall(.18,5,3,3.5,1.5,6);
+
+/* Móveis */
+cube(2.8,.65,.95,M.cloth,-.2,.45,1.1);
+cube(2.8,.18,.95,M.wood,-.2,.18,1.1);
+cube(.5,.65,.5,M.wood,-2,.35,-1);
+cube(.45,.65,.45,M.wood,2,.35,-1);
+cube(1.5,.8,.5,M.wood,0,.4,-2.4);
+cube(1.45,.06,.45,M.paper,0,.83,-2.4);
+
+for(let i=0;i<4;i++){
+ cube(1,.9,.7,M.wood,4.6+i*.9,.45,-4.8);
+ cube(.88,.84,.04,M.dark,4.6+i*.9,.45,-4.42);
 }
+cube(4,.12,.9,M.dark,6,.98,-4.8);
 
-function toggle(){
-if(!active||done)return;
-light=!light;
-stage.classList.toggle('light',light);
-stage.classList.toggle('off',!light);
-say(light?'A lanterna ilumina o corredor.':'Você desliga a lanterna. A escuridão parece se aproximar.')
+cube(2,.35,3,M.wood,-5.5,.25,-6);
+cube(1.8,.25,2.7,M.cloth,-5.5,.52,-6);
+cube(1.8,.15,.8,M.paper,-5.5,.7,-7);
+cube(1.2,.8,.65,M.wood,-6.5,.4,-3.8);
+cube(.55,.75,.55,M.wood,-4.3,.38,-4.2);
+
+cube(2.2,.85,.7,M.wood,5.4,.42,-7);
+cube(2,.07,.55,M.paper,5.4,.88,-7);
+cube(1,.8,.6,M.wood,6.6,.4,-6);
+
+function picture(x,y,z){
+ cube(.8,.65,.08,M.wood,x,y,z);
+ cube(.64,.49,.025,M.dark,x,y,z+.05);
+ cube(.52,.36,.015,M.red,x,y,z+.07);
 }
+picture(-6,2.2,-9.85);
+picture(5.5,2.2,-9.85);
+picture(0,2.2,-9.85);
 
-document.addEventListener('keydown',e=>{
-const k=e.key.toLowerCase();
-if(['w','arrowup'].includes(k))move('up');
-if(['s','arrowdown'].includes(k))move('down');
-if(['a','arrowleft'].includes(k))move('left');
-if(['d','arrowright'].includes(k))move('right');
-if(k==='e')interact();
-if(k==='f')toggle();
-if(k==='escape'&&active)popup('PAUSADO','A casa está quieta… por enquanto.','CONTINUAR',()=>modal.classList.add('hide'))
-});
+cube(.45,.25,.35,M.dark,6.1,1.13,-4.8);
+cube(.38,.2,.06,M.red,6.1,1.15,-4.59);
+cube(3,.02,4,new THREE.MeshStandardMaterial({color:0x362025}),0,.02,1.2);
 
-document.querySelectorAll('[data-dir]').forEach(b=>{
-let timer;
-const d=b.dataset.dir;
-b.addEventListener('pointerdown',e=>{
-e.preventDefault();
-move(d);
-timer=setInterval(()=>move(d),135)
-});
-['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>clearInterval(timer)))
-});
-
-document.querySelector('#action').onclick=interact;
-document.querySelector('#pause').onclick=()=>{
-popup('PAUSADO','A casa está quieta… por enquanto.','CONTINUAR',()=>modal.classList.add('hide'))
-};
-
-setInterval(()=>{
-if(active&&!done&&modal.classList.contains('hide')){
-secs++;
-battery=Math.max(0,battery-(light?.10:.035));
-document.querySelector('#bat').textContent=Math.floor(battery)+'%';
-document.querySelector('#clock').textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');
-if(battery===0&&light){
-light=false;
-stage.classList.remove('light');
-stage.classList.add('off');
-say('A bateria acabou. O corredor mergulha na escuridão.')
-}
-}
-},1000);
-</script>
-</body>
-</html>
+/* ---------- OBJETOS ---------- */
+const items=[];
+function makeItem(name,desc,x,y,z,type){
+ const g=new THREE.Group();
+ g.position.set(x,y,z);scene.add(g);
+ let m;
+ if(type==='key'){
+  m=new THREE.Mesh(new THREE.TorusGeometry(.12,.025,8,16),M.metal);
+  m.rotation.x=Math.PI/2;g.add(m);
+  const bar=cube(.35,.035,.04,M.metal,x+.18,y,z);
+  bar.position.set(.18,0,0);g.add(bar);
+ }
+ else if(type==='phone'){
+  m=new THREE.Mesh(new THREE.BoxGeometry(.18,.32,.035),new THREE.MeshStandardMaterial({color:0x101a25,emissive:0x142535,emissiveIntensity:1}));
+  g.add(m);
+ }
+ else if(type==='photo'){
+  m=new THREE.Mesh(new THREE.BoxGeometry(.4,.27,.02),M.paper);g.add(m);
+ }
+ else if(type==='tape'){
+  m=new THREE.Mesh(new THREE.BoxGeometry(.28,.22,.18),M.dark);g.add(m);
+  const reel=new THREE.Mesh(new THREE.TorusGeometry(.05,.01,8,12),M.metal);
+  reel.position.x=-.06;g.add(reel);
+ }
+ else if(type==='note'){
+  m=new THREE.Mesh(new THREE.BoxGeometry(.24,.32,.02),
